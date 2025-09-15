@@ -1,0 +1,82 @@
+/* Retro-inspired theme: pixel-ish + neon accents */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@300;400;600;700&display=swap');
+
+:root{
+  --bg:#0b0f1a;
+  --card:#081225;
+  --neon:#00ffea;
+  --accent:#ff4d6d;
+  --muted:#9aa7b2;
+  --text:#e6f6f5;
+}
+
+body{margin:0;font-family:Inter, Arial, sans-serif;background:
+  radial-gradient(1200px 600px at 10% 10%, rgba(255,77,109,0.06), transparent),
+  linear-gradient(180deg,#071023 0%, #081225 40%, #05080b 100%);
+color:var(--text);min-height:100vh;}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  /* background: url('assets/retro-grid.png'),
+              linear-gradient(#0ff3 1px, transparent 1px),
+              linear-gradient(90deg, #0ff3 1px, transparent 1px); */
+  background-size: cover, 40px 40px, 40px 40px;
+  opacity: 0.15;
+  z-index: -1;
+}
+
+
+/* top pixel border */
+.header-pixel{height:6px;background:
+  repeating-linear-gradient(90deg,#071021 0 6px, #0b1526 6px 12px);}
+
+.container{max-width:1100px;margin:0 auto;padding:28px}
+
+/* Retro logo */
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+  width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,#111827,#0b1220);
+  display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;
+  color:var(--neon);box-shadow:0 0 14px rgba(0,255,234,0.12), inset 0 0 6px rgba(255,77,109,0.03);
+  border:2px solid rgba(0,255,234,0.08);
+}
+
+/* nav */
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:13px}
+.button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--neon);padding:8px 12px;border-radius:6px;font-weight:600}
+
+/* hero */
+.hero{display:flex;gap:36px;align-items:center;margin-top:18px}
+.hero-left{flex:1}
+.hero-right{flex:1;display:flex;justify-content:center;align-items:center}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+h1{font-family:'Press Start 2P',monospace;font-size:20px;margin:0;color:var(--accent)}
+.lead{color:var(--muted);margin-top:8px;line-height:1.5}
+
+/* retro terminal box for project screenshots */
+.terminal{
+  background:linear-gradient(180deg,#001018,#001827);
+  border-radius:8px;padding:12px;color:#7fe8d3;border:1px solid rgba(0,255,234,0.06);
+  box-shadow:0 12px 40px rgba(0,0,0,0.6);
+  font-family:monospace;font-size:13px;
+}
+
+/* sections */
+.section{margin-top:36px}
+.section-title{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+
+/* skills */
+.skill-badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{padding:8px 10px;border-radius:8px;background:transparent;border:1px dashed rgba(255,255,255,0.04);color:var(--muted);font-family:monospace}
+
+/* footer */
+.footer{text-align:center;color:var(--muted);margin-top:36px;font-size:13px}
+
+/* responsive */
+@media(max-width:800px){
+  .hero{flex-direction:column}
+}
